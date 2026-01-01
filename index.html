@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardrello</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <header class="app-header">
+            <div class="logo">
+                <span class="material-icons-round">dashboard</span>
+                <h1>Cardrello</h1>
+            </div>
+            <div class="header-actions">
+                <button id="back-dashboard-btn" class="btn btn-ghost hidden" title="Back to Dashboard">
+                    <span class="material-icons-round">arrow_back</span> Dashboard
+                </button>
+                <button id="reset-board-btn" class="btn btn-ghost" title="Reset Board">
+                    <span class="material-icons-round">restart_alt</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="dashboard-container">
+            <div class="dashboard-header">
+                <h2>My Projects</h2>
+                <button id="create-project-btn" class="btn btn-primary">
+                    <span class="material-icons-round">add</span> New Project
+                </button>
+            </div>
+            <div id="projects-grid" class="projects-grid">
+                <!-- Projects injected here -->
+            </div>
+        </div>
+
+        <!-- Board View (Initially Hidden) -->
+        <main id="board-view" class="board-container hidden">
+            <div id="board" class="board">
+                <!-- Columns will be injected here by JS -->
+            </div>
+
+            <div class="add-column-container">
+                <button id="add-column-btn" class="add-column-btn">
+                    <span class="material-icons-round">add</span>
+                    Add another list
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals / Overlays -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Card</h2>
+                <button class="close-modal-btn"><span class="material-icons-round">close</span></button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="card-title-input" placeholder="Card title" class="input-field">
+                <textarea id="card-desc-input" placeholder="Description (optional)" class="textarea-field"></textarea>
+
+                <div class="color-picker-section">
+                    <label>Card Color</label>
+                    <div class="color-options">
+                        <div class="color-option selected" data-color=""
+                            style="background: #ffffff; border: 1px solid #dfe1e6;"></div>
+                        <div class="color-option" data-color="red" style="background: #fee2e2;"></div>
+                        <div class="color-option" data-color="green" style="background: #dcfce7;"></div>
+                        <div class="color-option" data-color="blue" style="background: #dbeafe;"></div>
+                        <div class="color-option" data-color="yellow" style="background: #fef9c3;"></div>
+                        <div class="color-option" data-color="purple" style="background: #f3e8ff;"></div>
+                    </div>
+                </div>
+
+                <div class="image-upload-section">
+                    <label class="file-upload-label">
+                        <input type="file" id="card-image-input" accept="image/*">
+                        <span class="material-icons-round">image</span>
+                        <span>Add Cover Image</span>
+                    </label>
+                    <div id="image-preview" class="image-preview hidden"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-card-btn" class="btn btn-primary">Save Card</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
